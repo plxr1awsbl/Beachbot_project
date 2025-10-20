@@ -1,0 +1,35 @@
+{
+  "start.choose_language": "Choose your language:",
+  "start.greeting": "Hi! This is a multilingual request bot. Choose an action:",
+  "menu.send": "📤 Send",
+  "menu.ask": "❓ Ask a question",
+  "back": "⬅ Back",
+  "cancel": "Cancel",
+  "yes": "✅ Yes",
+  "no": "❌ No",
+  "done": "Done. Back to main menu.",
+  "language.changed": "Language updated. What's next?",
+
+  "error.format": "Unsupported format. Please send photo/video/album.",
+  "limits.hit": "Rate limit reached. Try later.",
+
+  "send.step1.ask_media": "Send photos/videos. When finished, tap “Done”.",
+  "send.media.done": "✅ Done",
+  "send.media.added": "Added files: {n}. Send more or tap “{done}”.",
+  "send.need_media_first": "Please send at least one photo/video first.",
+  "send.step2.ask_text": "Add a text description?",
+  "send.step2.write_text": "📝 Enter text",
+  "send.step2.enter_text": "Enter your description…",
+  "send.step2.skip": "⏭ Skip",
+  "send.step3.anon": "Make the request anonymous?",
+  "send.step4.confirm": "Submit the request or start over?",
+  "send.submit": "📨 Submit",
+  "send.reset": "🔁 Start over",
+  "send.submitted": "🆗 The request was sent to a moderator.",
+
+  "ask.prompt": "✉️ Send your question as a message. To cancel — press “Cancel”.",
+  "ask.inline.hint": "Type your question below, then press “Submit”.",
+  "ask.submit": "📨 Submit",
+  "ask.cancel": "Cancel",
+  "ask.submitted": "🆗 The question was sent to a moderator."
+}

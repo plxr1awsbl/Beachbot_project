@@ -1,0 +1,35 @@
+# bot_project/main.py
+import asyncio
+from aiogram import Bot, Dispatcher
+from loguru import logger
+
+from bot_project.config import get_settings
+from bot_project.database.db import init_models
+from bot_project.middleware.language_middleware import LanguageMiddleware
+from bot_project.handlers import start as start_handlers
+
+async def main():
+    settings = get_settings()
+    logger.remove()
+    logger.add(lambda msg: print(msg, end=""))
+
+    await init_models()
+    logger.info("DB initialized")
+
+    bot = Bot(token=settings.BOT_TOKEN)
+    dp = Dispatcher()
+
+    # Middleware для языка
+    dp.update.outer_middleware(LanguageMiddleware())
+
+    # Роутеры
+    dp.include_router(start_handlers.router)
+
+    logger.info("Starting polling…")
+    await dp.start_polling(bot)
+
+if __name__ == "__main__":
+    try:
+        asyncio.run(main())
+    except (KeyboardInterrupt, SystemExit):
+        pass
