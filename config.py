@@ -13,6 +13,8 @@ class Settings(BaseSettings):
     APPLICATIONS_PER_24H: int = 1000
     QUESTIONS_PER_24H: int = 5000
     SUPER_MOD_CHAT_ID: int = 0  # 0 = выключено; иначе укажи numeric chat id
+    IDLE_TIMEOUT_MIN: int = 10  # дефолт; в .env можно не добавлять
+
 
     model_config = SettingsConfigDict(
         env_file=str(ENV_PATH),

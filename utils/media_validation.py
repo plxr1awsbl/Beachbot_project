@@ -2,19 +2,25 @@
 from __future__ import annotations
 from aiogram.types import Message
 
-ALLOWED = {"photo", "video"}
+# ~50MB — под хостинги/мобильных пользователей; при необходимости поправишь
+MAX_VIDEO_SIZE = 50 * 1024 * 1024  # 50 MB
+MAX_VIDEO_DURATION = 180  # 3 minutes
 
 def normalize_message_media(msg: Message):
     """
-    Возвращает список элементов [{file_id, type}], либо None если медиа нет/неподдерживаемое.
-    Для photo берём max-size вариант.
+    Возвращает список [{file_id, type}] или None если неподдерживаемое.
     """
     items = []
     if msg.photo:
         file_id = msg.photo[-1].file_id
         items.append({"file_id": file_id, "type": "photo"})
     elif msg.video:
-        items.append({"file_id": msg.video.file_id, "type": "video"})
+        v = msg.video
+        if v.file_size and v.file_size > MAX_VIDEO_SIZE:
+            return None
+        if v.duration and v.duration > MAX_VIDEO_DURATION:
+            return None
+        items.append({"file_id": v.file_id, "type": "video"})
     else:
         return None
     return items
