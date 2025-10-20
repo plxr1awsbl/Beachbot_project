@@ -31,5 +31,17 @@
   "ask.inline.hint": "Type your question below, then press “Submit”.",
   "ask.submit": "📨 Submit",
   "ask.cancel": "Cancel",
-  "ask.submitted": "🆗 The question was sent to a moderator."
+  "ask.submitted": "🆗 The question was sent to a moderator.",
+  
+  "mod.add.hint": "To become a moderator, use: /moderator <password>",
+  "mod.add.ok": "You are now a moderator.",
+  "mod.add.fail": "Wrong password.",
+  "mod.ping.app.title": "New application #{id}",
+  "mod.ping.app.user": "From: {who}",
+  "mod.ping.app.text": "Text: {text}",
+  "mod.ping.app.anonymous": "Anonymous",
+  "mod.ping.q.title": "New question #{id}",
+  "mod.ping.q.user": "From: @{u}",
+  "mod.ping.q.text": "Text: {text}"
 }
+

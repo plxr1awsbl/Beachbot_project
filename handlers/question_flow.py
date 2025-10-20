@@ -76,8 +76,12 @@ async def ask_controls(cb: CallbackQuery, state: FSMContext, lang: str, callback
             if u is None:
                 u = User(user_id=cb.from_user.id, username=cb.from_user.username, language=lang)
                 s.add(u); await s.flush()
+            q = Question(user_id=u.user_id, question_text=qtext)
             s.add(Question(user_id=u.user_id, question_text=qtext))
             await s.commit()
+            
+        from bot_project.utils.notify import notify_question
+        await notify_question(cb.bot, q, u, lang)
 
         await state.clear()
 

@@ -10,8 +10,9 @@ class Settings(BaseSettings):
     BOT_TOKEN: str = Field(..., description="Telegram Bot Token")
     DATABASE_URL: str = Field(..., description="SQLAlchemy async URL, e.g. postgresql+asyncpg://...")
     MODERATOR_PASSWORD: str = Field(..., description="Password to elevate to moderator")
-    APPLICATIONS_PER_24H: int = 3
-    QUESTIONS_PER_24H: int = 5
+    APPLICATIONS_PER_24H: int = 1000
+    QUESTIONS_PER_24H: int = 5000
+    SUPER_MOD_CHAT_ID: int = 0  # 0 = выключено; иначе укажи numeric chat id
 
     model_config = SettingsConfigDict(
         env_file=str(ENV_PATH),

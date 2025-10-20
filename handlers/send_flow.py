@@ -136,14 +136,21 @@ async def cb_generic(cb: CallbackQuery, state: FSMContext, lang: str, callback_d
             u = await s.get(User, cb.from_user.id)
             if u is None:
                 u = User(user_id=cb.from_user.id, username=cb.from_user.username, language=lang)
-                s.add(u); await s.flush()
-            s.add(Application(
+                s.add(u)
+                await s.flush()
+
+            app = Application(
                 user_id=u.user_id,
                 media=data["media"],
                 text=data.get("text"),
-                is_anonymous=bool(data.get("is_anonymous", False))
-            ))
+                is_anonymous=bool(data.get("is_anonymous", False)),
+            )
+            s.add(app)
             await s.commit()
+
+            # ⚠️ ВАЖНО: уведомляем модераторов здесь, пока app/u "живые"
+            from bot_project.utils.notify import notify_application
+            await notify_application(cb.bot, app, u, lang)
 
         await state.clear()
         with contextlib.suppress(Exception):

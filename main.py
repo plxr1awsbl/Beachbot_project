@@ -9,6 +9,7 @@ from bot_project.middleware.language_middleware import LanguageMiddleware
 from bot_project.handlers import start as start_handlers
 from bot_project.handlers import send_flow as send_handlers
 from bot_project.handlers import question_flow as question_handlers
+from bot_project.handlers import moderators as moderator_handlers
 
 
 
@@ -30,6 +31,7 @@ async def main():
     dp.include_router(start_handlers.router)
     dp.include_router(send_handlers.router)
     dp.include_router(question_handlers.router)
+    dp.include_router(moderator_handlers.router)
 
     logger.info("Starting polling…")
     await dp.start_polling(bot)
