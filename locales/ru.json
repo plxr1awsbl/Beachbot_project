@@ -31,5 +31,17 @@
   "ask.inline.hint": "Напишите вопрос сообщением ниже, затем нажмите «Отправить».",
   "ask.submit": "📨 Отправить",
   "ask.cancel": "Отмена",
-  "ask.submitted": "🆗 Вопрос отправлен модератору."
+  "ask.submitted": "🆗 Вопрос отправлен модератору.",
+
+  "mod.add.hint": "Чтобы стать модератором, используйте: /moderator <пароль>",
+  "mod.add.ok": "Вы добавлены как модератор.",
+  "mod.add.fail": "Неверный пароль.",
+  "mod.ping.app.title": "Новая заявка #{id}",
+  "mod.ping.app.user": "От: {who}",
+  "mod.ping.app.text": "Текст: {text}",
+  "mod.ping.app.anonymous": "Аноним",
+  "mod.ping.q.title": "Новый вопрос #{id}",
+  "mod.ping.q.user": "От: @{u}",
+  "mod.ping.q.text": "Текст: {text}"
 }
+

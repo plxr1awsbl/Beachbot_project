@@ -7,6 +7,10 @@ from bot_project.config import get_settings
 from bot_project.database.db import init_models
 from bot_project.middleware.language_middleware import LanguageMiddleware
 from bot_project.handlers import start as start_handlers
+from bot_project.handlers import send_flow as send_handlers
+from bot_project.handlers import question_flow as question_handlers
+
+
 
 async def main():
     settings = get_settings()
@@ -24,6 +28,8 @@ async def main():
 
     # Роутеры
     dp.include_router(start_handlers.router)
+    dp.include_router(send_handlers.router)
+    dp.include_router(question_handlers.router)
 
     logger.info("Starting polling…")
     await dp.start_polling(bot)
